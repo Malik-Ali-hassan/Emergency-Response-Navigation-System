@@ -1,0 +1,394 @@
+﻿@model AIEmergencyNavigation.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Gradient Header (Design only) -->
+<div class="dash-header gradient-header glassy shadow-lg rounded-4 p-4 mb-4 text-center" data-aos="fade-down">
+    <h2 class="mb-1 text-white fw-bold">Admin Dashboard</h2>
+    <p class="text-light mb-0">Monitor emergencies, reports & routes in real-time</p>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-6 col-xl-3" data-aos="zoom-in">
+        <div class="card shadow-lg border-0 rounded-4 glassy gradient-card-1 text-center p-3 zoom-hover fade-in-up">
+            <img src="https://cdn-icons-png.flaticon.com/512/2799/2799209.png" height="60" alt="Report Icon" class="icon-float" />
+            <h5 class="mt-2 text-white">Total Emergency Reports</h5>
+            <h3 class="text-warning fw-bold">@Model.TotalReports</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="card shadow-lg border-0 rounded-4 glassy gradient-card-2 text-center p-3 zoom-hover fade-in-up">
+            <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" height="60" alt="Route Icon" class="icon-float" />
+            <h5 class="mt-2 text-white">Total Routes Suggested</h5>
+            <h3 class="text-success fw-bold">@Model.TotalRoutes</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Export Buttons -->
+<div class="text-end mb-3 fade-in-up" data-aos="fade-up">
+    <a href="/Dashboard/ExportPdf" target="_blank" class="btn modern-btn me-2">
+        📄 Export Dashboard PDF
+    </a>
+    <a class="btn modern-btn" href="/EmergencyReport/ExportToPdf" target="_blank">
+        📄 Export Emergency Reports to PDF
+    </a>
+</div>
+
+<!-- Panels -->
+<div class="row mt-4">
+    <div class="col-md-3" data-aos="flip-left">
+        <div class="card shadow-lg border-0 gradient-amb text-white rounded-4 text-center p-3 zoom-hover fade-in-up glassy">
+            <i class="bi bi-truck-front-fill icon-lg"></i>
+            <h6 class="mt-2">Ambulance Panel</h6>
+            <a href="/Ambulance/Dashboard" class="btn btn-light btn-sm mt-2 modern-btn subtle">Open</a>
+        </div>
+    </div>
+    <div class="col-md-3" data-aos="flip-left" data-aos-delay="100">
+        <div class="card shadow-lg border-0 gradient-fire text-white rounded-4 text-center p-3 zoom-hover fade-in-up glassy">
+            <i class="bi bi-fire icon-lg"></i>
+            <h6 class="mt-2">Fire Brigade</h6>
+            <a href="/FireBrigade/Dashboard" class="btn btn-light btn-sm mt-2 modern-btn subtle">Open</a>
+        </div>
+    </div>
+    <div class="col-md-3" data-aos="flip-left" data-aos-delay="200">
+        <div class="card shadow-lg border-0 gradient-police text-white rounded-4 text-center p-3 zoom-hover fade-in-up glassy">
+            <i class="bi bi-shield-shaded icon-lg"></i>
+            <h6 class="mt-2">Police Panel</h6>
+            <a href="/Police/Dashboard" class="btn btn-light btn-sm mt-2 modern-btn subtle">Open</a>
+        </div>
+    </div>
+    <div class="col-md-3" data-aos="flip-left" data-aos-delay="300">
+        <div class="card shadow-lg border-0 gradient-users text-white rounded-4 text-center p-3 zoom-hover fade-in-up glassy">
+            <i class="bi bi-people icon-lg"></i>
+            <h6 class="mt-2">Manage Users</h6>
+            <a href="/Admin/Users" class="btn btn-light btn-sm mt-2 modern-btn subtle">Manage</a>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Reports & Routes -->
+<div class="row mt-4">
+    <div class="col-md-6" data-aos="fade-right">
+        <div class="card shadow-sm border-0 rounded-4 fade-in-up glassy">
+            <div class="card-header text-white rounded-top-4 gradient-fire">
+                🆘 Latest Emergency Reports
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.LatestReports)
+                    {
+                        <li class="list-group-item list-hover">
+                            <strong>@item.Title</strong> - @item.Location <br />
+                            <small class="text-muted">@item.CreatedAt.ToString("g")</small>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6" data-aos="fade-left">
+        <div class="card shadow-sm border-0 rounded-4 fade-in-up glassy">
+            <div class="card-header text-white rounded-top-4 gradient-police">
+                🧭 Latest Route Suggestions
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.LatestRoutes)
+                    {
+                        <li class="list-group-item list-hover">
+                            <strong>@item.EmergencyType</strong> from @item.CurrentLocation <br />
+                            <span class="text-muted">@item.SuggestedAt.ToString("g")</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Route History -->
+<div class="card shadow-sm border-0 mt-4 rounded-4 fade-in-up glassy" data-aos="fade-up">
+    <div class="card-header text-white rounded-top-4 gradient-users">
+        📍 Suggested Route History
+    </div>
+    <div class="card-body">
+        <ul class="list-group list-group-flush">
+            @foreach (var item in Model.SuggestedRoutesHistory)
+            {
+                <li class="list-group-item list-hover">
+                    <strong>@item.EmergencyType</strong> from <em>@item.CurrentLocation</em><br />
+                    <span class="text-muted">To: @item.ToLocation</span><br />
+                    <small class="text-primary">@item.SuggestedRoute</small><br />
+                    <span class="text-muted">@item.SuggestedAt.ToString("g")</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="card shadow-sm mt-4 rounded-4 fade-in-up glassy" data-aos="zoom-in">
+    <div class="card-header text-white gradient-amb">
+        📊 Emergency Type Chart
+    </div>
+    <div class="card-body">
+        <canvas id="reportChart" height="100"></canvas>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4 rounded-4 fade-in-up glassy" data-aos="zoom-in" data-aos-delay="100">
+    <div class="card-header text-white gradient-secondary">
+        📈 Monthly Emergency Report Trends
+    </div>
+    <div class="card-body">
+        <canvas id="monthlyTrendChart" height="100"></canvas>
+    </div>
+</div>
+
+<!-- Map -->
+<div class="card shadow-sm mt-4 rounded-4 fade-in-up glassy" data-aos="fade-up">
+    <div class="card-header text-white gradient-map">
+        🗺️ Emergency Reports Map
+    </div>
+    <div class="card-body">
+        <div id="map" style="height: 400px; width: 100%; border-radius: 10px;"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, duration: 800, offset: 80, easing: 'ease-in-out' });</script>
+
+    <!-- Google Maps (Design-only enhancement: marker animation + infoWindow) -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7Js7FNqPlc6bjqJLE5X9RotyrqQ1LeXI&callback=initMap" async defer></script>
+    <script>
+        new Chart(document.getElementById('reportChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Ambulance', 'Fire', 'Police'],
+                datasets: [{
+                    label: 'Total Reports',
+                    data: [@ViewBag.AmbulanceCount, @ViewBag.FireCount, @ViewBag.PoliceCount],
+                    backgroundColor: ['#0d6efd', '#dc3545', '#212529']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Emergency Reports Breakdown' }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('monthlyTrendChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: [@Html.Raw(ViewBag.Months)],
+                datasets: [{
+                    label: 'Monthly Emergency Reports',
+                    data: [@ViewBag.MonthlyCounts],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13,110,253,0.2)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: { display: true, text: 'Monthly Report Trends' }
+                }
+            }
+        });
+
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: 30.1575, lng: 71.5249 },
+                zoom: 11
+            });
+
+            const markers = @Html.Raw(ViewBag.ReportMarkers);
+            markers.forEach(marker => {
+                const gMarker = new google.maps.Marker({
+                    position: { lat: marker.latitude, lng: marker.longitude },
+                    map: map,
+                    title: `${marker.title} (${marker.emergencyType})`,
+                    icon: getIcon(marker.emergencyType),
+                    animation: google.maps.Animation.DROP
+                });
+
+                const info = new google.maps.InfoWindow({
+                    content: `<div style="min-width:160px"><b>${marker.title}</b><br/><small>${marker.emergencyType}</small></div>`
+                });
+
+                gMarker.addListener("click", () => info.open(map, gMarker));
+            });
+        }
+
+        function getIcon(type) {
+            if (type === "Fire") return "http://maps.google.com/mapfiles/ms/icons/red-dot.png";
+            if (type === "Ambulance") return "http://maps.google.com/mapfiles/ms/icons/blue-dot.png";
+            return "http://maps.google.com/mapfiles/ms/icons/black-dot.png";
+        }
+    </script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <style>
+        /* ---------- Keyframes (keep existing fade-in-up) ---------- */
+        keyframes fadeInUp {
+            0%
+
+        {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-in-out both;
+        }
+
+        /* ---------- Glassmorphism + Gradients ---------- */
+        .glassy {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg,#ff416c 0%,#ff4b2b 100%);
+            color: #fff;
+        }
+
+        .gradient-card-1 {
+            background: linear-gradient(135deg, rgba(0,198,255,.35), rgba(0,114,255,.35));
+        }
+
+        .gradient-card-2 {
+            background: linear-gradient(135deg, rgba(0,176,155,.35), rgba(150,201,61,.35));
+        }
+
+        .gradient-amb {
+            background: linear-gradient(135deg,#00b09b,#96c93d);
+        }
+
+        .gradient-fire {
+            background: linear-gradient(135deg,#ff512f,#dd2476);
+        }
+
+        .gradient-police {
+            background: linear-gradient(135deg,#232526,#414345);
+        }
+
+        .gradient-users {
+            background: linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);
+        }
+
+        .gradient-secondary {
+            background: linear-gradient(135deg,#6c757d,#343a40);
+        }
+
+        .gradient-map {
+            background: linear-gradient(135deg,#fc4a1a,#f7b733);
+        }
+
+        /* ---------- Hover & Motion ---------- */
+        .zoom-hover {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+            .zoom-hover:hover {
+                transform: translateY(-6px) scale(1.02);
+                box-shadow: 0 18px 45px rgba(0,0,0,.25);
+            }
+
+        .list-group-item {
+            transition: background-color .2s ease, transform .2s ease;
+        }
+
+        .list-hover:hover {
+            background-color: #f8f9fa;
+            transform: translateX(4px);
+        }
+
+        .icon-lg {
+            font-size: 2rem;
+            color: #fff;
+            transition: transform .3s ease;
+        }
+
+        .card:hover .icon-lg {
+            transform: scale(1.12) rotate(-2deg);
+        }
+
+        .icon-float {
+            transition: transform .4s ease;
+        }
+
+        .card:hover .icon-float {
+            transform: translateY(-6px);
+        }
+
+        /* ---------- Buttons ---------- */
+        .modern-btn {
+            border-radius: 999px;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff;
+            padding: 8px 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.2);
+            border: 0;
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+        }
+
+            .modern-btn:hover {
+                transform: scale(1.06);
+                box-shadow: 0 16px 32px rgba(0,0,0,.28);
+                color: #fff;
+            }
+
+            .modern-btn.subtle {
+                background: rgba(255,255,255,.2);
+                color: #fff;
+            }
+
+                .modern-btn.subtle:hover {
+                    background: rgba(255,255,255,.28);
+                }
+
+        /* ---------- Utility ---------- */
+        .rounded-4 {
+            border-radius: 1rem !important;
+        }
+
+        #map:hover {
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            transition: all .2s ease-in-out;
+        }
+
+            .btn:hover {
+                transform: translateY(-1px);
+            }
+    </style>
+}

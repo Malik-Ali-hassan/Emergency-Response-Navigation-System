@@ -1,0 +1,103 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model AIEmergencyNavigation.Models.DashboardViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Dashboard PDF</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #0d6efd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+        }
+
+        .highlight {
+            background-color: #e8f0fe;
+        }
+    </style>
+</head>
+<body>
+    <h2>📄 Admin Dashboard Summary</h2>
+
+    <table>
+        <tr class="highlight">
+            <th>Total Emergency Reports</th>
+            <td>@Model.TotalReports</td>
+        </tr>
+        <tr class="highlight">
+            <th>Total Routes Suggested</th>
+            <td>@Model.TotalRoutes</td>
+        </tr>
+    </table>
+
+    <h3>🆘 Latest Emergency Reports</h3>
+    <table>
+        <tr><th>Title</th><th>Location</th><th>Date</th></tr>
+        @foreach (var report in Model.LatestReports)
+        {
+            <tr>
+                <td>@report.Title</td>
+                <td>@report.Location</td>
+                <td>@report.CreatedAt.ToString("g")</td>
+            </tr>
+        }
+    </table>
+
+    <h3>🧭 Latest Route Suggestions</h3>
+    <table>
+        <tr><th>Type</th><th>From</th><th>Suggested At</th></tr>
+        @foreach (var route in Model.LatestRoutes)
+        {
+            <tr>
+                <td>@route.EmergencyType</td>
+                <td>@route.CurrentLocation</td>
+                <td>@route.SuggestedAt.ToString("g")</td>
+            </tr>
+        }
+    </table>
+
+    <h3>📍 Route History</h3>
+    <table>
+        <tr><th>Type</th><th>From</th><th>To</th><th>Suggested Route</th><th>Suggested At</th></tr>
+        @foreach (var route in Model.SuggestedRoutesHistory)
+        {
+            <tr>
+                <td>@route.EmergencyType</td>
+                <td>@route.CurrentLocation</td>
+                <td>@route.ToLocation</td>
+                <td>@route.SuggestedRoute</td>
+                <td>@route.SuggestedAt.ToString("g")</td>
+            </tr>
+        }
+    </table>
+
+    <p style="font-size: 12px; text-align: center; margin-top: 40px;">
+        Report generated on @DateTime.Now.ToString("f")
+    </p>
+</body>
+</html>

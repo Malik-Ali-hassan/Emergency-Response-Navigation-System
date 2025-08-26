@@ -1,0 +1,113 @@
+﻿@model AIEmergencyNavigation.Models.ViewModels.AssignTaskViewModel
+
+@{
+    ViewData["Title"] = "Assign Task";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: url('/images/emergency-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .assign-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #004085;
+            margin-bottom: 20px;
+        }
+
+        label i {
+            margin-right: 6px;
+            color: #007bff;
+        }
+
+        button i {
+            margin-right: 5px;
+        }
+
+        keyframes fadeInDown {
+            0%
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+    </style>
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="assign-card">
+                <h2><i class="fas fa-tasks"></i> Assign Task</h2>
+                <form asp-action="AssignTask" method="post">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <!-- ✅ User dropdown -->
+                    <div class="form-group mb-3">
+                        <label asp-for="UserId" class="control-label">
+                            <i class="fas fa-user"></i> Select User
+                        </label>
+                        <select asp-for="UserId" class="form-control" asp-items="@(new SelectList(Model.Users, "Id", "FullName"))">
+                            <option value="">-- Choose User --</option>
+                        </select>
+                        <span asp-validation-for="UserId" class="text-danger"></span>
+                    </div>
+
+                    <!-- ✅ Task Title -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Title" class="control-label">
+                            <i class="fas fa-heading"></i> Title
+                        </label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <!-- ✅ Description -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Description" class="control-label">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <!-- ✅ Due Date -->
+                    <div class="form-group mb-4">
+                        <label asp-for="DueDate" class="control-label">
+                            <i class="fas fa-calendar-alt"></i> Due Date
+                        </label>
+                        <input asp-for="DueDate" class="form-control" type="date" />
+                    </div>
+
+                    <!-- ✅ Submit -->
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle"></i> Assign Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<(AIEmergencyNavigation.Areas.Identity.Data.AIEmergencyNavigationUser User, IList<string> Roles)>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container mt-5">
+    <h2 class="text-primary mb-4"><i class="bi bi-people"></i> Manage Users</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Change Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].User.FullName</td>
+                    <td>@Model[i].User.Email</td>
+                    <td>
+                        @foreach (var role in Model[i].Roles)
+                        {
+                            <span class="badge bg-info">@role</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="ChangeRole" asp-route-id="@Model[i].User.Id" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil-square"></i> Change Role
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
